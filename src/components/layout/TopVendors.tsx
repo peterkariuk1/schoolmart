@@ -1,125 +1,141 @@
-import { Card } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Star } from "lucide-react"
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Star } from "lucide-react";
+import bookPic from "../../assets/jiwacounter.png";
+import stationeryIcon from "../../assets/statjiwa.png";
+import toysIcon from "../../assets/toys.png";
+import giftsIcon from "../../assets/gifts.png";
 
 const vendors = [
   {
-    name: "Moleskine LLC",
-    products: 15,
-    rating: 4.8,
-    logo: "🏪",
-    books: [
-      { title: "Classic Notebook", cover: "📔", price: "$24.99" },
-      { title: "Weekly Planner", cover: "📅", price: "$32.99" },
-      { title: "Art Sketchbook", cover: "🎨", price: "$19.99" },
-      { title: "Travel Journal", cover: "✈️", price: "$27.99" }
-    ]
+    id: 1,
+    name: "Compact Counter Book 4 Quire (Small)",
+    category: "Books",
+    price: 1183,
+    oldPrice: 1690,
+    tags: ["HOT NOW"],
+    image: bookPic,
   },
   {
-    name: "Penguin Books",
-    products: 8,
-    rating: 4.9,
-    logo: "🐧",
-    books: [
-      { title: "Modern Classics", cover: "📚", price: "$15.99" },
-      { title: "Poetry Collection", cover: "📜", price: "$12.99" },
-      { title: "Philosophy Guide", cover: "🤔", price: "$18.99" },
-      { title: "Art & Design", cover: "🎨", price: "$29.99" }
-    ]
+    id: 2,
+    name: "Honey & Spice (Bolu) Small",
+    category: "Toys",
+    price: 1113,
+    oldPrice: 1590,
+    tags: ["HOT NOW"],
+    image: toysIcon,
   },
   {
-    name: "Staedtler Co",
-    products: 12,
-    rating: 4.7,
-    logo: "✏️",
-    books: [
-      { title: "Premium Pens Set", cover: "🖊️", price: "$45.99" },
-      { title: "Colored Pencils", cover: "🌈", price: "$22.99" },
-      { title: "Markers Collection", cover: "🖍️", price: "$38.99" },
-      { title: "Drawing Kit", cover: "✏️", price: "$55.99" }
-    ]
+    id: 3,
+    name: "Dream Count SB (Chimamanda)",
+    category: "Gifs",
+    price: 1673,
+    oldPrice: 2390,
+    tags: ["HOT NOW"],
+    image: giftsIcon,
   },
   {
-    name: "Oxford Press",
-    products: 6,
-    rating: 4.6,
-    logo: "🎓",
-    books: [
-      { title: "Academic Planner", cover: "📖", price: "$34.99" },
-      { title: "Research Notebook", cover: "🔬", price: "$28.99" },
-      { title: "Study Guide", cover: "📋", price: "$21.99" },
-      { title: "Reference Manual", cover: "📑", price: "$42.99" }
-    ]
-  }
-]
+    id: 4,
+    name: "Dream Count SB (Chimamanda)",
+    category: "Stationery",
+    price: 1673,
+    oldPrice: 2390,
+    tags: ["HOT NOW"],
+    image: stationeryIcon,
+  },
+  {
+    id: 6,
+    name: "Nearly All The Men In Lagos Are Mad (Small)",
+    category: "Books",
+    price: 1183,
+    oldPrice: 1690,
+    tags: ["HOT NOW"],
+    image: bookPic,
+  },
+];
 
 const TopVendors = () => {
   return (
     <section className="py-16 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-foreground">Top Selling Vendors</h2>
-          <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+          <h2 className="text-3xl font-bold text-foreground">
+            Top Selling Products
+          </h2>
+          <Button
+            variant="outline"
+            className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+          >
             View All →
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {vendors.map((vendor, index) => (
-            <Card key={index} className="p-6 hover:shadow-card transition-smooth bg-card border border-border/50">
-              {/* Vendor Header */}
-              <div className="flex items-center space-x-3 mb-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-2xl">
-                  {vendor.logo}
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">{vendor.name}</h3>
-                  <p className="text-sm text-muted-foreground">{vendor.products} Products</p>
-                </div>
-              </div>
-
-              {/* Rating */}
-              <div className="flex items-center space-x-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star
+        <div className="grid  justify-evenly grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1 ">
+          {vendors.map((product) => (
+            <div
+              key={product.id}
+              className="relative border rounded-xl shadow-sm p-3 bg-background flex flex-col"
+            >
+              {/* Tags */}
+              <div className="absolute top-2 left-2 flex gap-2">
+                {product.tags?.map((tag, i) => (
+                  <span
                     key={i}
-                    className={`h-4 w-4 ${
-                      i < Math.floor(vendor.rating)
-                        ? 'text-yellow-400 fill-current'
-                        : 'text-gray-300'
+                    className={`text-xs px-2 py-1 rounded-full text-white ${
+                      tag === "SALE" ? "bg-red-600" : "bg-orange-400"
                     }`}
-                  />
+                  >
+                    {tag}
+                  </span>
                 ))}
-                <span className="text-sm text-muted-foreground ml-1">({vendor.rating})</span>
               </div>
 
-              {/* Product Grid */}
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                {vendor.books.map((book, bookIndex) => (
-                  <div key={bookIndex} className="group">
-                    <div className="bg-secondary/50 rounded-lg p-3 text-center hover:bg-secondary transition-smooth cursor-pointer">
-                      <div className="text-2xl mb-1">{book.cover}</div>
-                      <p className="text-xs text-muted-foreground truncate">{book.title}</p>
-                      <p className="text-xs font-semibold text-primary">{book.price}</p>
-                    </div>
+              {/* Product Image */}
+              <div className="relative w-full aspect-[3/4] flex items-center justify-center  rounded-lg">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="object-cover rounded-lg"
+                />
+              </div>
+
+              {/* Info */}
+              <div className="flex flex-col mt-3 flex-grow">
+                <h3 className="text-sm font-semibold line-clamp-2">
+                  {product.name}
+                </h3>
+                <span className="text-xs text-gray-500">
+                  {product.category}
+                </span>
+
+                {/* Pricing */}
+                <div className="mt-1">
+                  <span className="text-gray-400 line-through text-sm mr-2">
+                    KSH{product.oldPrice.toLocaleString()}
+                  </span>
+                  <span className="text-red-600 font-semibold">
+                    KSH{product.price.toLocaleString()}
+                  </span>
+                </div>
+
+                {/* Add to Cart */}
+                <div className="mt-auto flex items-center gap-2">
+                  <div className="flex border rounded-md">
+                    <button className="px-2">-</button>
+                    <span className="px-2">1</span>
+                    <button className="px-2">+</button>
                   </div>
-                ))}
+                  <Button className="flex-1 bg-blue-900 hover:bg-blue-800">
+                    Add To Cart
+                  </Button>
+                </div>
               </div>
-
-              {/* Vendor Actions */}
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="w-full border-primary/20 text-primary hover:bg-primary/10"
-              >
-                View Store
-              </Button>
-            </Card>
+            </div>
           ))}
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default TopVendors
+export default TopVendors;

@@ -5,6 +5,7 @@ import PromoSection from "@/components/layout/PromoSection"
 import TopVendors from "@/components/layout/TopVendors"
 import SubscriptionBanner from "@/components/layout/SubscriptionBanner"
 import Footer from "@/components/layout/Footer"
+import ProductGrid from "@/components/layout/Grid"
 
 const Index = () => {
   return (
@@ -13,9 +14,10 @@ const Index = () => {
       <main>
         <Banner />
         <Categories />
-        <PromoSection />
+        <ProductGrid/>
         <TopVendors />
-        <SubscriptionBanner />
+        <PromoSection />
+        {/* <SubscriptionBanner /> */}
       </main>
       <Footer />
     </div>
