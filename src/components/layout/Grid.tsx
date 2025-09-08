@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Heart, Shuffle, Search } from "lucide-react"; // shadcn/lucide-react icons
 import { Button } from "@/components/ui/button";
+import { ShoppingBasket } from "lucide-react";
 import bookPic from "../../assets/jiwacounter.png";
 import stationeryIcon from "../../assets/statjiwa.png";
 import toysIcon from "../../assets/toys.png";
@@ -70,7 +71,8 @@ const placeholderProducts = [
     oldPrice: 2390,
     tags: ["SALE", "NEW"],
     image: stationeryIcon,
-  },  {
+  },
+  {
     id: 1,
     name: "Nearly All The Men In Lagos Are Mad (Small)",
     category: "Books",
@@ -231,14 +233,18 @@ export default function ProductGrid() {
               </div>
 
               {/* Add to Cart */}
-              <div className="mt-auto flex items-center gap-2">
-                <div className="flex border rounded-md">
-                  <button className="px-2">-</button>
-                  <span className="px-2">1</span>
-                  <button className="px-2">+</button>
+              {/* Add to Cart */}
+              <div className="mt-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                {/* Counter */}
+                <div className="flex border rounded-md text-sm sm:text-base justify-center">
+                  <button className="px-2 sm:px-3 py-1 sm:py-2">-</button>
+                  <span className="px-2 sm:px-3 py-1 sm:py-2">1</span>
+                  <button className="px-2 sm:px-3 py-1 sm:py-2">+</button>
                 </div>
-                <Button className="flex-1 bg-blue-900 hover:bg-blue-800">
-                  Add To Cart
+
+                {/* Add to Cart Button */}
+                <Button className="bg-blue-900 hover:bg-blue-800 text-xs sm:text-sm py-2 sm:py-3 lg:px-10">
+                  <ShoppingBasket />{" "}
                 </Button>
               </div>
             </div>

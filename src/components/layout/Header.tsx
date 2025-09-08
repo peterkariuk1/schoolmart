@@ -1,7 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTheme } from "@/components/theme-provider";
-import { Search, Heart, ShoppingCart, User, Sun, Moon } from "lucide-react";
+import {
+  Search,
+  Heart,
+  ShoppingCart,
+  User,
+  Sun,
+  Moon,
+  Menu,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import schoolMartLogo from "../../assets/schmartlogo.png";
 
 const Header = () => {
@@ -18,24 +32,25 @@ const Header = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center text-sm text-muted-foreground">
             <div className="flex space-x-6">
-              <a href="#" className="hover:text-foreground transition-smooth">
+              <a
+                href="#"
+                className="hover:text-foreground transition-smooth text-[13px]"
+              >
                 About Us
               </a>
-              <a href="#" className="hover:text-foreground transition-smooth">
-                My Account
-              </a>
-              <a href="#" className="hover:text-foreground transition-smooth">
-                Wishlist
-              </a>
-              <a href="#" className="hover:text-foreground transition-smooth">
+
+              <a
+                href="#"
+                className="hover:text-foreground transition-smooth text-[13px]"
+              >
                 Order Tracking
               </a>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-primary font-medium">
+              <span className="text-primary font-medium text-[13px]">
                 📞 +254 11252 9019
               </span>
-              <span>24/7 Support Center</span>
+              <span className="text-[13px]">24/7 Support Center</span>
             </div>
           </div>
         </div>
@@ -85,27 +100,39 @@ const Header = () => {
 
           {/* Right Actions */}
           <div className="flex items-center space-x-4">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              className="hover:bg-secondary"
-            >
-              {theme === "light" ? (
-                <Moon className="h-5 w-5" />
-              ) : (
-                <Sun className="h-5 w-5" />
-              )}
-            </Button>
+            {/* Desktop Actions */}
+            <div className="hidden md:flex items-center space-x-4">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                className="hover:bg-secondary"
+              >
+                {theme === "light" ? (
+                  <Moon className="h-5 w-5" />
+                ) : (
+                  <Sun className="h-5 w-5" />
+                )}
+              </Button>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="relative hover:bg-secondary"
-            >
-              <Heart className="h-5 w-5" />
-            </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="relative hover:bg-secondary"
+              >
+                <Heart className="h-5 w-5" />
+              </Button>
 
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hover:bg-secondary"
+              >
+                <User className="h-5 w-5" />
+              </Button>
+            </div>
+
+            {/* Cart - always visible */}
             <Button
               variant="ghost"
               size="icon"
@@ -117,9 +144,39 @@ const Header = () => {
               </span>
             </Button>
 
-            <Button variant="ghost" size="icon" className="hover:bg-secondary">
-              <User className="h-5 w-5" />
-            </Button>
+            {/* Mobile Hamburger */}
+            <div className="md:hidden">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="hover:bg-secondary"
+                  >
+                    <Menu className="h-5 w-5" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-40">
+                  <DropdownMenuItem onClick={toggleTheme}>
+                    {theme === "light" ? (
+                      <>
+                        <Moon className="h-4 w-4 mr-2" /> Dark Mode
+                      </>
+                    ) : (
+                      <>
+                        <Sun className="h-4 w-4 mr-2" /> Light Mode
+                      </>
+                    )}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Heart className="h-4 w-4 mr-2" /> Wishlist
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <User className="h-4 w-4 mr-2" /> Account
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
           </div>
         </div>
       </div>
@@ -142,25 +199,12 @@ const Header = () => {
               >
                 Home
               </a>
+
               <a
                 href="#"
                 className="hover:text-primary-foreground/80 transition-smooth font-medium"
               >
                 Shop
-              </a>
-
-              <a
-                href="#"
-                className="hover:text-primary-foreground/80 transition-smooth font-medium"
-              >
-                Pages
-              </a>
-
-              <a
-                href="#"
-                className="hover:text-primary-foreground/80 transition-smooth font-medium"
-              >
-                Contact
               </a>
             </div>
           </nav>
