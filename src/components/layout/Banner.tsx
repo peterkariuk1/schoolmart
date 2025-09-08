@@ -4,6 +4,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import heroBanner1 from "@/assets/hero-banner-1.jpg";
 import heroBanner2 from "@/assets/hero-banner-2.jpg";
 import heroBanner3 from "@/assets/hero-banner-3.jpg";
+import heroBanner4 from "@/assets/toys1.jpg";
+import heroBanner5 from "@/assets/stat1.jpg";
+import heroBanner6 from "@/assets/gift1.webp";
+import heroBanner7 from "@/assets/diaries1.webp";
+import heroBanner8 from "@/assets/books1.jpg";
 
 const banners = [
   {
@@ -16,7 +21,7 @@ const banners = [
   },
   {
     id: 2,
-    title: "Christmas Book & Gift Ideas",
+    title: "Have You Found the Perfect Gift Yet?",
     subtitle: "Find The Perfect Gift For Everyone On Your List",
     description: "Special holiday collections and gift bundles available",
     image: heroBanner2,
@@ -31,21 +36,45 @@ const banners = [
     cta: "Discover More",
   },
   {
-    id: 3,
-    title: "Limited Edition Journals",
-    subtitle: "Premium Notebooks & Planners",
-    description: "Exclusive designs for the sophisticated writer",
-    image: heroBanner3,
-    cta: "Discover More",
-  },
-  {
-    id: 3,
-    title: "Limited Edition Journals",
-    subtitle: "Premium Notebooks & Planners",
-    description: "Exclusive designs for the sophisticated writer",
-    image: heroBanner3,
-    cta: "Discover More",
-  },
+  id: 4,
+  title: "Toys That Spark Joy",
+  subtitle: "Playtime Made Magical",
+  description: "Explore fun, safe, and exciting toys for kids of all ages",
+  image: heroBanner4,
+  cta: "Shop Toys",
+},
+{
+  id: 5,
+  title: "Smart Stationery Picks",
+  subtitle: "Tools That Inspire Creativity",
+  description: "Discover pens, markers, and supplies that make work and study fun",
+  image: heroBanner5,
+  cta: "Shop Now",
+},
+{
+  id: 6,
+  title: "Perfect Gifts For Every Occasion",
+  subtitle: "Make Every Moment Memorable",
+  description: "From birthdays to anniversaries—find gifts that truly impress",
+  image: heroBanner6,
+  cta: "Find Gifts",
+},
+{
+  id: 7,
+  title: "Where Will You Capture Tomorrow’s Ideas?",
+  subtitle: "Capture Your Thoughts in Style",
+  description: "Shop elegant diaries designed to inspire reflection and growth",
+  image: heroBanner7,
+  cta: "Shop Now",
+},
+{
+  id: 8,
+  title: "Bestselling Books Collection",
+  subtitle: "Stories That Stay With You",
+  description: "From classics to new releases—explore our must-read selections",
+  image: heroBanner8,
+  cta: "Discover More",
+}
 ];
 
 const Banner = () => {
@@ -72,7 +101,7 @@ const Banner = () => {
   };
 
   return (
-    <section className="relative w-full h-[280px] overflow-hidden bg-gradient-to-br from-teal-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+    <section className="relative w-full h-[340px] overflow-hidden bg-gradient-to-br from-teal-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
       {/* Slide Container */}
       <div
         className="flex transition-transform duration-500 ease-in-out h-full"
